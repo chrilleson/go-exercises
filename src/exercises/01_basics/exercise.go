@@ -120,8 +120,7 @@ func main() {
 
 	// TODO: Write a switch on a day string ("Monday", "Saturday", etc.)
 	// and print whether it's a weekday or weekend.
-	day := "Saturday"
-	_ = day // remove this line once you use `day` in your switch
+	day := "Tuesday"
 	switch day {
 	case "Saturday", "Sunday":
 		fmt.Print("Weekend\n")
