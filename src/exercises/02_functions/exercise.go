@@ -27,9 +27,15 @@ import (
 //   func add(a, b int) int { }       // same as (a int, b int)
 
 // TODO: Write a function called `add` that takes two ints and returns their sum.
+func add(a, b int) int {
+	return a + b
+}
 
 // TODO: Write a function called `greet` that takes a name string
 // and returns a greeting string like "Hello, Alice!".
+func greet(name string) string {
+	return "Hello " + name
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SECTION 2: Multiple return values  ← uniquely Go
@@ -49,6 +55,18 @@ import (
 // Signature: func minMax(nums []int) (int, int)
 //
 // Hint: start with mins[0] and maxs[0] as your initial values, then range over the slice.
+func minMax(nums []int) (int, int) {
+	min, max := nums[0], nums[0]
+	for _, v := range nums[1:] {
+		switch {
+		case v < min:
+			min = v
+		case v > max:
+			max = v
+		}
+	}
+	return min, max
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SECTION 3: Named return values
@@ -123,10 +141,10 @@ var _ = strings.Split // remove this line once you use strings in your function
 func main() {
 	// TODO: Call your functions here and print the results.
 	// Examples to try:
-	//   fmt.Println(add(3, 4))
-	//   fmt.Println(greet("Gopher"))
-	//   min, max := minMax([]int{3, 1, 4, 1, 5, 9, 2, 6})
-	//   fmt.Printf("min=%d max=%d\n", min, max)
+	fmt.Println(add(3, 4))
+	fmt.Println(greet("Gopher"))
+	min, max := minMax([]int{3, 1, 4, 1, 5, 9, 2, 6})
+	fmt.Printf("min=%d max=%d\n", min, max)
 	//   first, last := initials("John Doe")
 	//   fmt.Printf("Initials: %s.%s.\n", first, last)
 	//   fmt.Println(sum(1, 2, 3, 4, 5))
